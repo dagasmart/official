@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Builder;
 
 /**
  * 基础-联系类
- *
  */
 /**
  * 门禁设备-服务类
@@ -18,6 +17,4 @@ use Illuminate\Database\Eloquent\Builder;
 class ContactService extends AdminService
 {
     protected string $modelName = Contact::class;
-
-
 }

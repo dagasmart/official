@@ -1,20 +1,20 @@
 <?php
+
 declare(strict_types=1);
+
 namespace DagaSmart\Official;
 
-use Exception;
+use DagaSmart\BizAdmin\Extend\ServiceProvider;
 use DagaSmart\BizAdmin\Renderers\Form;
 use DagaSmart\BizAdmin\Renderers\TextControl;
-use DagaSmart\BizAdmin\Extend\ServiceProvider;
-
+use Exception;
 
 class OfficialServiceProvider extends ServiceProvider
 {
-
     // 路由菜单
     protected $menu = [
         [
-            'parent' => NULL,
+            'parent' => null,
             'title' => '智慧官网',
             'url' => '/extension/official',
             'url_type' => 1,
@@ -92,7 +92,6 @@ class OfficialServiceProvider extends ServiceProvider
         ],
     ];
 
-
     // 操作授权
     protected $auth = [
 
@@ -105,7 +104,6 @@ class OfficialServiceProvider extends ServiceProvider
     ];
 
     /**
-     * @return void
      * @throws Exception
      */
     public function register(): void
@@ -142,17 +140,17 @@ class OfficialServiceProvider extends ServiceProvider
     protected function discoverCommands(): array
     {
         $commands = [];
-        $dir = __DIR__ . '/Console/Commands';
+        $dir = __DIR__.'/Console/Commands';
 
         // 目录不存在直接返回空
-        if (!is_dir($dir)) {
+        if (! is_dir($dir)) {
             return $commands;
         }
 
-        foreach (glob($dir . '/*.php') as $file) {
-            $className = __NAMESPACE__ . '\\Console\\Commands\\' . pathinfo($file, PATHINFO_FILENAME);
+        foreach (glob($dir.'/*.php') as $file) {
+            $className = __NAMESPACE__.'\\Console\\Commands\\'.pathinfo($file, PATHINFO_FILENAME);
 
-            if (!class_exists($className)) {
+            if (! class_exists($className)) {
                 continue;
             }
 
@@ -169,21 +167,20 @@ class OfficialServiceProvider extends ServiceProvider
 
     /**
      * 加载调度文件
-     * @return void
      */
     protected function registerConsoleRoutes(): void
     {
-        $consoleFile = __DIR__ . '/Console/console.php';
+        $consoleFile = __DIR__.'/Console/console.php';
 
         if (file_exists($consoleFile)) {
             require $consoleFile;
         }
     }
 
-	public function settingForm(): ?Form
-	{
-	    return $this->baseSettingForm()->body([
+    public function settingForm(): ?Form
+    {
+        return $this->baseSettingForm()->body([
             TextControl::make()->name('value')->label('Value')->required(),
-	    ]);
-	}
+        ]);
+    }
 }

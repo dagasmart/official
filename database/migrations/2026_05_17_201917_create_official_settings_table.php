@@ -2,12 +2,13 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     protected $connection = 'master';
+
     private string $table = 'mcs_official_settings';
 
     /**
@@ -16,8 +17,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable($this->table)) {
-            //创建表
+        if (! Schema::hasTable($this->table)) {
+            // 创建表
             Schema::create($this->table, function (Blueprint $table) {
                 $table->comment('官网设置表');
                 $table->increments('id');
@@ -27,7 +28,7 @@ return new class extends Migration
                 $table->integer('mer_id')->nullable()->index()->comment('商户');
                 $table->timestamp('created_at')->nullable()->useCurrent();
                 $table->timestamp('updated_at')->nullable()->useCurrent();
-                //$table->timestamps();
+                // $table->timestamps();
             });
         }
     }

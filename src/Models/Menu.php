@@ -2,7 +2,6 @@
 
 namespace DagaSmart\Official\Models;
 
-
 use DagaSmart\Nestedset\NodeTrait;
 
 class Menu extends Model

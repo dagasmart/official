@@ -2,8 +2,8 @@
 
 namespace DagaSmart\Official\Http\Controllers;
 
-use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 class SettingController extends AdminController
 {
@@ -11,6 +11,7 @@ class SettingController extends AdminController
     {
         return $this->settings();
     }
+
     public function settings(): JsonResponse|JsonResource
     {
         $logo = admin_image_url(settings()->get('site_logo', url(admin_config('admin.logo'))));
@@ -22,5 +23,4 @@ class SettingController extends AdminController
 
         ]);
     }
-
 }

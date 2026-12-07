@@ -1,10 +1,10 @@
 <?php
+
 use DagaSmart\Official\OfficialServiceProvider;
 
-if (!function_exists('test')) {
+if (! function_exists('test')) {
     /**
      * 自定义辅助函数
-     * @return bool
      */
     function test(): bool
     {

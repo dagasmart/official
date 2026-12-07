@@ -61,7 +61,4 @@ class ContactController extends AdminController
     {
         return $this->baseForm()->body([]);
     }
-
-
-
 }

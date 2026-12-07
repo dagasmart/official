@@ -1,4 +1,5 @@
 <?php
+
 namespace DagaSmart\Official\Models;
 
 use DagaSmart\BizAdmin\Models\BaseModel;

@@ -10,5 +10,4 @@ class Contact extends Model
     protected $table = 'mcs_official_contact';
 
     protected $primaryKey = 'id';
-
 }

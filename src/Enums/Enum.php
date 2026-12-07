@@ -20,8 +20,6 @@ enum Enum
 
     /**
      * 是否类型
-     *
-     * @return array
      */
     public static function switch(): array
     {

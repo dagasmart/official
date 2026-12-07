@@ -34,7 +34,7 @@ return new class extends Migration
             $table->integer('mer_id')->nullable();
             $table->timestamp('created_at')->nullable()->useCurrent();
             $table->timestamp('updated_at')->nullable()->useCurrent();
-            //$table->timestamps();
+            // $table->timestamps();
         });
 
         $driver = config('database.connections.'.$this->connection.'.driver');
